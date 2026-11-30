@@ -1,0 +1,15 @@
+# Brand assets
+
+`king-of-fountains-logo.png` is the primary transparent PNG logo (1254 × 1254 pixels), generated with the built-in image generation tool on 2026-11-30. It is committed here so the README does not rely on a remote image or an agent-local cache.
+
+The design references the visual language of [King of Lunch's logo](https://github.com/oxenmentalist/king-of-lunch/blob/a1f85e955c0271f9798c4ff22d6111b42597b80e/assets/king-of-lunch-logo.png): a gold crown, ivory condensed lettering, heavy dark outlines, and a playful badge feel. Its fountain, pen nib, teal palette, and silhouette are newly generated. The sibling logo was inspected as a visual reference and is not included in this repository.
+
+Use the full logo in the README and larger branding placements. Preserve its proportions and transparency; never squeeze the long wordmark into a square Dock icon. Icon exports and native asset packaging belong to the implementation milestones. No font files or sibling implementation are bundled in these assets.
+
+## Generation prompt
+
+Built-in image generation; transparent background requested. Exact primary-logo prompt:
+
+```text
+Use case: logo-brand. Asset type: a high quality square transparent PNG primary logo for a small macOS screenplay reader named KING OF FOUNTAINS. Design a polished, bold, unforgettable companion identity to KING OF LUNCH: that existing sibling uses a big gold crown, black heavy outlines, ivory chunky condensed uppercase wordmark, and a playful screen-printed sticker feel. Preserve that family attitude but create a clearly DIFFERENT visual symbol and silhouette. Main emblem: an upright elegant cream-and-gold fountain-pen nib integrated into a royal fountain, with two gracefully curving teal water jets rising and falling to either side, three large teal water droplets, and a small sharply drawn gold crown collar at the base of the nib. A beautifully balanced emblem with strong solid shapes and purposeful negative space, recognizable without text, marrying royalty, flowing water, and screenwriting. Do not draw a document sheet, hashtag, tomato, food, book, or clapperboard. Thick near-black contour strokes, sharp crafted edges with subtly rounded joins, limited flat spot color screen-print treatment, no gradients, no metallic effects, no texture noise, no photorealism or 3D. Palette near-black #16161D, warm ivory #F4EBD3, rich gold #E6B84A, prominent muted aquatic teal #7AA89F and brighter pale turquoise #9BD2C7. Under the emblem, a masterfully kerned bold condensed uppercase wordmark, on TWO lines. First line EXACTLY 'KING OF' with smaller OF aligned to the right, second line EXACTLY 'FOUNTAINS' in a very heavy condensed display face, all legible with no tiny type. Ivory lettering with thick near-black outlines and a short teal underline beneath OF. Make the wordmark broad enough for FOUNTAINS, no distortion. Exact spelling F O U N T A I N S. Compact strong vertical square composition, generous 7 percent safety margin, entire emblem and text fully in frame, no surrounding mockup. Actual transparent alpha background outside the logo. Brand studio quality; clean vector-like raster finish.
+```
