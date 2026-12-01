@@ -1,0 +1,319 @@
+{
+  "source": "INT. WORKSHOP - NIGHT\n\nA [[note without its ending\n\nThe next action stays visible.\n\nMARA ^\n(whispering\nThe water is rising.\n\n/* A discarded idea without its ending\n\nEXT. CANAL - DAWN\n\nA boat passes the workshop.\n\n]]\n",
+  "blocks": [
+    {
+      "id": "b1",
+      "kind": "scene",
+      "text": "INT. WORKSHOP - NIGHT",
+      "span": {
+        "start": 0,
+        "end": 21
+      },
+      "inlines": [
+        {
+          "kind": "text",
+          "text": "INT. WORKSHOP - NIGHT",
+          "span": {
+            "start": 0,
+            "end": 21
+          }
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "kind": "blank",
+      "span": {
+        "start": 22,
+        "end": 22
+      }
+    },
+    {
+      "id": "b3",
+      "kind": "action",
+      "text": "A [[note without its ending",
+      "span": {
+        "start": 23,
+        "end": 50
+      },
+      "inlines": [
+        {
+          "kind": "text",
+          "text": "A [[note without its ending",
+          "span": {
+            "start": 23,
+            "end": 50
+          }
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "kind": "blank",
+      "span": {
+        "start": 51,
+        "end": 51
+      }
+    },
+    {
+      "id": "b5",
+      "kind": "action",
+      "text": "The next action stays visible.",
+      "span": {
+        "start": 52,
+        "end": 82
+      },
+      "inlines": [
+        {
+          "kind": "text",
+          "text": "The next action stays visible.",
+          "span": {
+            "start": 52,
+            "end": 82
+          }
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "kind": "blank",
+      "span": {
+        "start": 83,
+        "end": 83
+      }
+    },
+    {
+      "id": "b10",
+      "kind": "dialogue-group",
+      "text": "MARA\n(whispering\nThe water is rising.",
+      "span": {
+        "start": 84,
+        "end": 123
+      },
+      "children": [
+        {
+          "id": "b7",
+          "kind": "character",
+          "text": "MARA",
+          "span": {
+            "start": 84,
+            "end": 90
+          },
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "MARA",
+              "span": {
+                "start": 84,
+                "end": 88
+              }
+            }
+          ]
+        },
+        {
+          "id": "b8",
+          "kind": "dialogue",
+          "text": "(whispering",
+          "span": {
+            "start": 91,
+            "end": 102
+          },
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "(whispering",
+              "span": {
+                "start": 91,
+                "end": 102
+              }
+            }
+          ]
+        },
+        {
+          "id": "b9",
+          "kind": "dialogue",
+          "text": "The water is rising.",
+          "span": {
+            "start": 103,
+            "end": 123
+          },
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "The water is rising.",
+              "span": {
+                "start": 103,
+                "end": 123
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b11",
+      "kind": "blank",
+      "span": {
+        "start": 124,
+        "end": 124
+      }
+    },
+    {
+      "id": "b12",
+      "kind": "action",
+      "text": "/* A discarded idea without its ending",
+      "span": {
+        "start": 125,
+        "end": 163
+      },
+      "inlines": [
+        {
+          "kind": "text",
+          "text": "/* A discarded idea without its ending",
+          "span": {
+            "start": 125,
+            "end": 163
+          }
+        }
+      ]
+    },
+    {
+      "id": "b13",
+      "kind": "blank",
+      "span": {
+        "start": 164,
+        "end": 164
+      }
+    },
+    {
+      "id": "b14",
+      "kind": "scene",
+      "text": "EXT. CANAL - DAWN",
+      "span": {
+        "start": 165,
+        "end": 182
+      },
+      "inlines": [
+        {
+          "kind": "text",
+          "text": "EXT. CANAL - DAWN",
+          "span": {
+            "start": 165,
+            "end": 182
+          }
+        }
+      ]
+    },
+    {
+      "id": "b15",
+      "kind": "blank",
+      "span": {
+        "start": 183,
+        "end": 183
+      }
+    },
+    {
+      "id": "b16",
+      "kind": "action",
+      "text": "A boat passes the workshop.",
+      "span": {
+        "start": 184,
+        "end": 211
+      },
+      "inlines": [
+        {
+          "kind": "text",
+          "text": "A boat passes the workshop.",
+          "span": {
+            "start": 184,
+            "end": 211
+          }
+        }
+      ]
+    },
+    {
+      "id": "b17",
+      "kind": "blank",
+      "span": {
+        "start": 212,
+        "end": 212
+      }
+    },
+    {
+      "id": "b18",
+      "kind": "action",
+      "text": "]]",
+      "span": {
+        "start": 213,
+        "end": 215
+      },
+      "inlines": [
+        {
+          "kind": "text",
+          "text": "]]",
+          "span": {
+            "start": 213,
+            "end": 215
+          }
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "code": "unclosed-note",
+      "severity": "problem",
+      "message": "This note is not closed; its text remains visible.",
+      "suggestion": "Add ]] to close this note, or remove its opening marker.",
+      "blockId": "b3",
+      "range": {
+        "start": 25,
+        "end": 27
+      }
+    },
+    {
+      "code": "orphan-dual",
+      "severity": "problem",
+      "message": "This dual-dialogue cue has no preceding speech to pair with.",
+      "suggestion": "Remove ^, or place a complete speech immediately before this one.",
+      "blockId": "b7",
+      "range": {
+        "start": 89,
+        "end": 90
+      }
+    },
+    {
+      "code": "unfinished-parenthetical",
+      "severity": "warning",
+      "message": "This dialogue line begins a parenthetical without a closing parenthesis.",
+      "suggestion": "Add ) to finish the parenthetical, or remove the opening parenthesis.",
+      "blockId": "b8",
+      "range": {
+        "start": 91,
+        "end": 102
+      }
+    },
+    {
+      "code": "unclosed-boneyard",
+      "severity": "problem",
+      "message": "This boneyard is not closed; its text remains visible.",
+      "suggestion": "Add */ to close this boneyard, or remove its opening marker.",
+      "blockId": "b12",
+      "range": {
+        "start": 125,
+        "end": 127
+      }
+    },
+    {
+      "code": "unmatched-closer",
+      "severity": "problem",
+      "message": "This closing marker has no opening marker.",
+      "suggestion": "Remove this marker, or add its matching opener before the intended note or boneyard.",
+      "blockId": "b18",
+      "range": {
+        "start": 213,
+        "end": 215
+      }
+    }
+  ]
+}

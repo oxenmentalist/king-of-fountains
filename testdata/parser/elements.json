@@ -1,0 +1,906 @@
+{
+  "source": "Title:\n   _**THE LAST FOUNTAIN**_\nCredit: Written by\nAuthor: A. Writer\nDraft date: November 30, 2026\nContact:\n   The Old Waterworks\n   Room 4\nArchive code: KOF-01\n\n# ACT ONE\n= The fountain wakes.\n\nINT. WATERWORKS - DAWN #1A#\n\nA wheel turns.  A drop of water catches the light.\n    On the wall: *LISTEN*, **WAIT**, and _REMEMBER_.\n\nMARA (into the radio)\n(quietly)\nCan you hear it?\n  \nThe bell beneath the water?\n\n@Jon ^\nI can.\n~It rings for every lost thing.\n\n[[The bell should feel very far away.]]\n\n\u003eAcross town.\n\n.A WINDOW ABOVE THE SQUARE #2#\n\n!A CLOCK TICKS\nNobody looks up.\n\n\u003e **THE FIRST BELL** \u003c\n\n/* A discarded beat.\nMARA\nNot this time.\n*/\n\n===\n\n## THE SQUARE\n= A choice remains.\n\nEXT. SQUARE - MORNING\n\nÉva traces a circle [[keep this quiet]] in the dust.\nThe fountain reads: _a *small* kindness_.\nA code: **\\*9765\\***. A quote: \"Wait -- just wait...\"\n\nCUT TO:\n\n\u003eTHE END\u003c\n",
+  "blocks": [
+    {
+      "id": "b7",
+      "kind": "title",
+      "span": {
+        "start": 0,
+        "end": 162
+      },
+      "children": [
+        {
+          "id": "b1",
+          "kind": "metadata",
+          "text": "THE LAST FOUNTAIN",
+          "span": {
+            "start": 0,
+            "end": 33
+          },
+          "inlines": [
+            {
+              "kind": "underline",
+              "text": "THE LAST FOUNTAIN",
+              "span": {
+                "start": 10,
+                "end": 33
+              },
+              "children": [
+                {
+                  "kind": "bold",
+                  "text": "THE LAST FOUNTAIN",
+                  "span": {
+                    "start": 11,
+                    "end": 32
+                  },
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "THE LAST FOUNTAIN",
+                      "span": {
+                        "start": 13,
+                        "end": 30
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "meta": {
+            "key": "title"
+          }
+        },
+        {
+          "id": "b2",
+          "kind": "metadata",
+          "text": "Written by",
+          "span": {
+            "start": 34,
+            "end": 52
+          },
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "Written by",
+              "span": {
+                "start": 42,
+                "end": 52
+              }
+            }
+          ],
+          "meta": {
+            "key": "credit"
+          }
+        },
+        {
+          "id": "b3",
+          "kind": "metadata",
+          "text": "A. Writer",
+          "span": {
+            "start": 53,
+            "end": 70
+          },
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "A. Writer",
+              "span": {
+                "start": 61,
+                "end": 70
+              }
+            }
+          ],
+          "meta": {
+            "key": "author"
+          }
+        },
+        {
+          "id": "b4",
+          "kind": "metadata",
+          "text": "November 30, 2026",
+          "span": {
+            "start": 71,
+            "end": 100
+          },
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "November 30, 2026",
+              "span": {
+                "start": 83,
+                "end": 100
+              }
+            }
+          ],
+          "meta": {
+            "key": "draft date"
+          }
+        },
+        {
+          "id": "b5",
+          "kind": "metadata",
+          "text": "The Old Waterworks\nRoom 4",
+          "span": {
+            "start": 101,
+            "end": 141
+          },
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "The Old Waterworks\nRoom 4",
+              "span": {
+                "start": 113,
+                "end": 141
+              }
+            }
+          ],
+          "meta": {
+            "key": "contact"
+          }
+        },
+        {
+          "id": "b6",
+          "kind": "metadata",
+          "text": "KOF-01",
+          "span": {
+            "start": 142,
+            "end": 162
+          },
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "KOF-01",
+              "span": {
+                "start": 156,
+                "end": 162
+              }
+            }
+          ],
+          "meta": {
+            "key": "archive code"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b8",
+      "kind": "section",
+      "text": "ACT ONE",
+      "span": {
+        "start": 164,
+        "end": 173
+      },
+      "meta": {
+        "depth": "1"
+      }
+    },
+    {
+      "id": "b9",
+      "kind": "synopsis",
+      "text": "The fountain wakes.",
+      "span": {
+        "start": 174,
+        "end": 195
+      }
+    },
+    {
+      "id": "b10",
+      "kind": "blank",
+      "span": {
+        "start": 196,
+        "end": 196
+      }
+    },
+    {
+      "id": "b11",
+      "kind": "scene",
+      "text": "INT. WATERWORKS - DAWN",
+      "span": {
+        "start": 197,
+        "end": 224
+      },
+      "inlines": [
+        {
+          "kind": "text",
+          "text": "INT. WATERWORKS - DAWN",
+          "span": {
+            "start": 197,
+            "end": 219
+          }
+        }
+      ],
+      "meta": {
+        "number": "1A"
+      }
+    },
+    {
+      "id": "b12",
+      "kind": "blank",
+      "span": {
+        "start": 225,
+        "end": 225
+      }
+    },
+    {
+      "id": "b13",
+      "kind": "action",
+      "text": "A wheel turns.  A drop of water catches the light.\n    On the wall: LISTEN, WAIT, and REMEMBER.",
+      "span": {
+        "start": 226,
+        "end": 329
+      },
+      "inlines": [
+        {
+          "kind": "text",
+          "text": "A wheel turns.  A drop of water catches the light.\n    On the wall: ",
+          "span": {
+            "start": 226,
+            "end": 294
+          }
+        },
+        {
+          "kind": "italic",
+          "text": "LISTEN",
+          "span": {
+            "start": 294,
+            "end": 302
+          },
+          "children": [
+            {
+              "kind": "text",
+              "text": "LISTEN",
+              "span": {
+                "start": 295,
+                "end": 301
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "text": ", ",
+          "span": {
+            "start": 302,
+            "end": 304
+          }
+        },
+        {
+          "kind": "bold",
+          "text": "WAIT",
+          "span": {
+            "start": 304,
+            "end": 312
+          },
+          "children": [
+            {
+              "kind": "text",
+              "text": "WAIT",
+              "span": {
+                "start": 306,
+                "end": 310
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "text": ", and ",
+          "span": {
+            "start": 312,
+            "end": 318
+          }
+        },
+        {
+          "kind": "underline",
+          "text": "REMEMBER",
+          "span": {
+            "start": 318,
+            "end": 328
+          },
+          "children": [
+            {
+              "kind": "text",
+              "text": "REMEMBER",
+              "span": {
+                "start": 319,
+                "end": 327
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "text": ".",
+          "span": {
+            "start": 328,
+            "end": 329
+          }
+        }
+      ]
+    },
+    {
+      "id": "b14",
+      "kind": "blank",
+      "span": {
+        "start": 330,
+        "end": 330
+      }
+    },
+    {
+      "id": "b24",
+      "kind": "dual-dialogue",
+      "text": "MARA (into the radio)\n(quietly)\nCan you hear it?\n\nThe bell beneath the water?\nJon\nI can.\nIt rings for every lost thing.",
+      "span": {
+        "start": 331,
+        "end": 457
+      },
+      "children": [
+        {
+          "id": "b18",
+          "kind": "dialogue-group",
+          "text": "MARA (into the radio)\n(quietly)\nCan you hear it?\n\nThe bell beneath the water?",
+          "span": {
+            "start": 331,
+            "end": 410
+          },
+          "children": [
+            {
+              "id": "b15",
+              "kind": "character",
+              "text": "MARA (into the radio)",
+              "span": {
+                "start": 331,
+                "end": 352
+              },
+              "inlines": [
+                {
+                  "kind": "text",
+                  "text": "MARA (into the radio)",
+                  "span": {
+                    "start": 331,
+                    "end": 352
+                  }
+                }
+              ]
+            },
+            {
+              "id": "b16",
+              "kind": "parenthetical",
+              "text": "(quietly)",
+              "span": {
+                "start": 353,
+                "end": 362
+              },
+              "inlines": [
+                {
+                  "kind": "text",
+                  "text": "(quietly)",
+                  "span": {
+                    "start": 353,
+                    "end": 362
+                  }
+                }
+              ]
+            },
+            {
+              "id": "b17",
+              "kind": "dialogue",
+              "text": "Can you hear it?\n\nThe bell beneath the water?",
+              "span": {
+                "start": 363,
+                "end": 410
+              },
+              "inlines": [
+                {
+                  "kind": "text",
+                  "text": "Can you hear it?\n\nThe bell beneath the water?",
+                  "span": {
+                    "start": 363,
+                    "end": 410
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b23",
+          "kind": "dialogue-group",
+          "text": "Jon\nI can.\nIt rings for every lost thing.",
+          "span": {
+            "start": 412,
+            "end": 457
+          },
+          "children": [
+            {
+              "id": "b20",
+              "kind": "character",
+              "text": "Jon",
+              "span": {
+                "start": 412,
+                "end": 418
+              },
+              "inlines": [
+                {
+                  "kind": "text",
+                  "text": "Jon",
+                  "span": {
+                    "start": 413,
+                    "end": 416
+                  }
+                }
+              ]
+            },
+            {
+              "id": "b21",
+              "kind": "dialogue",
+              "text": "I can.",
+              "span": {
+                "start": 419,
+                "end": 425
+              },
+              "inlines": [
+                {
+                  "kind": "text",
+                  "text": "I can.",
+                  "span": {
+                    "start": 419,
+                    "end": 425
+                  }
+                }
+              ]
+            },
+            {
+              "id": "b22",
+              "kind": "lyrics",
+              "text": "It rings for every lost thing.",
+              "span": {
+                "start": 426,
+                "end": 457
+              },
+              "inlines": [
+                {
+                  "kind": "text",
+                  "text": "It rings for every lost thing.",
+                  "span": {
+                    "start": 427,
+                    "end": 457
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b25",
+      "kind": "blank",
+      "span": {
+        "start": 458,
+        "end": 458
+      }
+    },
+    {
+      "id": "b50",
+      "kind": "note",
+      "text": "[[The bell should feel very far away.]]",
+      "span": {
+        "start": 459,
+        "end": 498
+      }
+    },
+    {
+      "id": "b26",
+      "kind": "blank",
+      "span": {
+        "start": 498,
+        "end": 498
+      }
+    },
+    {
+      "id": "b27",
+      "kind": "blank",
+      "span": {
+        "start": 499,
+        "end": 499
+      }
+    },
+    {
+      "id": "b28",
+      "kind": "transition",
+      "text": "Across town.",
+      "span": {
+        "start": 500,
+        "end": 513
+      },
+      "inlines": [
+        {
+          "kind": "text",
+          "text": "Across town.",
+          "span": {
+            "start": 501,
+            "end": 513
+          }
+        }
+      ]
+    },
+    {
+      "id": "b29",
+      "kind": "blank",
+      "span": {
+        "start": 514,
+        "end": 514
+      }
+    },
+    {
+      "id": "b30",
+      "kind": "scene",
+      "text": "A WINDOW ABOVE THE SQUARE",
+      "span": {
+        "start": 515,
+        "end": 545
+      },
+      "inlines": [
+        {
+          "kind": "text",
+          "text": "A WINDOW ABOVE THE SQUARE",
+          "span": {
+            "start": 516,
+            "end": 541
+          }
+        }
+      ],
+      "meta": {
+        "number": "2"
+      }
+    },
+    {
+      "id": "b31",
+      "kind": "blank",
+      "span": {
+        "start": 546,
+        "end": 546
+      }
+    },
+    {
+      "id": "b32",
+      "kind": "action",
+      "text": "A CLOCK TICKS\nNobody looks up.",
+      "span": {
+        "start": 547,
+        "end": 578
+      },
+      "inlines": [
+        {
+          "kind": "text",
+          "text": "A CLOCK TICKS\nNobody looks up.",
+          "span": {
+            "start": 548,
+            "end": 578
+          }
+        }
+      ]
+    },
+    {
+      "id": "b33",
+      "kind": "blank",
+      "span": {
+        "start": 579,
+        "end": 579
+      }
+    },
+    {
+      "id": "b34",
+      "kind": "centered",
+      "text": "THE FIRST BELL",
+      "span": {
+        "start": 580,
+        "end": 602
+      },
+      "inlines": [
+        {
+          "kind": "bold",
+          "text": "THE FIRST BELL",
+          "span": {
+            "start": 582,
+            "end": 600
+          },
+          "children": [
+            {
+              "kind": "text",
+              "text": "THE FIRST BELL",
+              "span": {
+                "start": 584,
+                "end": 598
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b35",
+      "kind": "blank",
+      "span": {
+        "start": 603,
+        "end": 603
+      }
+    },
+    {
+      "id": "b51",
+      "kind": "boneyard",
+      "text": "/* A discarded beat.\nMARA\nNot this time.\n*/",
+      "span": {
+        "start": 604,
+        "end": 647
+      }
+    },
+    {
+      "id": "b36",
+      "kind": "blank",
+      "span": {
+        "start": 647,
+        "end": 647
+      }
+    },
+    {
+      "id": "b37",
+      "kind": "blank",
+      "span": {
+        "start": 648,
+        "end": 648
+      }
+    },
+    {
+      "id": "b38",
+      "kind": "page-break",
+      "span": {
+        "start": 649,
+        "end": 652
+      }
+    },
+    {
+      "id": "b39",
+      "kind": "blank",
+      "span": {
+        "start": 653,
+        "end": 653
+      }
+    },
+    {
+      "id": "b40",
+      "kind": "section",
+      "text": "THE SQUARE",
+      "span": {
+        "start": 654,
+        "end": 667
+      },
+      "meta": {
+        "depth": "2"
+      }
+    },
+    {
+      "id": "b41",
+      "kind": "synopsis",
+      "text": "A choice remains.",
+      "span": {
+        "start": 668,
+        "end": 687
+      }
+    },
+    {
+      "id": "b42",
+      "kind": "blank",
+      "span": {
+        "start": 688,
+        "end": 688
+      }
+    },
+    {
+      "id": "b43",
+      "kind": "scene",
+      "text": "EXT. SQUARE - MORNING",
+      "span": {
+        "start": 689,
+        "end": 710
+      },
+      "inlines": [
+        {
+          "kind": "text",
+          "text": "EXT. SQUARE - MORNING",
+          "span": {
+            "start": 689,
+            "end": 710
+          }
+        }
+      ]
+    },
+    {
+      "id": "b44",
+      "kind": "blank",
+      "span": {
+        "start": 711,
+        "end": 711
+      }
+    },
+    {
+      "id": "b45",
+      "kind": "action",
+      "text": "Éva traces a circle  in the dust.\nThe fountain reads: a small kindness.\nA code: *9765*. A quote: \"Wait -- just wait...\"",
+      "span": {
+        "start": 712,
+        "end": 861
+      },
+      "inlines": [
+        {
+          "kind": "text",
+          "text": "Éva traces a circle  in the dust.\nThe fountain reads: ",
+          "span": {
+            "start": 712,
+            "end": 786
+          }
+        },
+        {
+          "kind": "underline",
+          "text": "a small kindness",
+          "span": {
+            "start": 786,
+            "end": 806
+          },
+          "children": [
+            {
+              "kind": "text",
+              "text": "a ",
+              "span": {
+                "start": 787,
+                "end": 789
+              }
+            },
+            {
+              "kind": "italic",
+              "text": "small",
+              "span": {
+                "start": 789,
+                "end": 796
+              },
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "small",
+                  "span": {
+                    "start": 790,
+                    "end": 795
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "text",
+              "text": " kindness",
+              "span": {
+                "start": 796,
+                "end": 805
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "text": ".\nA code: ",
+          "span": {
+            "start": 806,
+            "end": 816
+          }
+        },
+        {
+          "kind": "bold",
+          "text": "*9765*",
+          "span": {
+            "start": 816,
+            "end": 828
+          },
+          "children": [
+            {
+              "kind": "text",
+              "text": "*",
+              "span": {
+                "start": 818,
+                "end": 820
+              }
+            },
+            {
+              "kind": "text",
+              "text": "9765",
+              "span": {
+                "start": 820,
+                "end": 824
+              }
+            },
+            {
+              "kind": "text",
+              "text": "*",
+              "span": {
+                "start": 824,
+                "end": 826
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "text": ". A quote: \"Wait -- just wait...\"",
+          "span": {
+            "start": 828,
+            "end": 861
+          }
+        }
+      ]
+    },
+    {
+      "id": "b52",
+      "kind": "note",
+      "text": "[[keep this quiet]]",
+      "span": {
+        "start": 733,
+        "end": 752
+      }
+    },
+    {
+      "id": "b46",
+      "kind": "blank",
+      "span": {
+        "start": 862,
+        "end": 862
+      }
+    },
+    {
+      "id": "b47",
+      "kind": "transition",
+      "text": "CUT TO:",
+      "span": {
+        "start": 863,
+        "end": 870
+      },
+      "inlines": [
+        {
+          "kind": "text",
+          "text": "CUT TO:",
+          "span": {
+            "start": 863,
+            "end": 870
+          }
+        }
+      ]
+    },
+    {
+      "id": "b48",
+      "kind": "blank",
+      "span": {
+        "start": 871,
+        "end": 871
+      }
+    },
+    {
+      "id": "b49",
+      "kind": "centered",
+      "text": "THE END",
+      "span": {
+        "start": 872,
+        "end": 881
+      },
+      "inlines": [
+        {
+          "kind": "text",
+          "text": "THE END",
+          "span": {
+            "start": 873,
+            "end": 880
+          }
+        }
+      ]
+    }
+  ],
+  "issues": []
+}

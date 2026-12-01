@@ -1,0 +1,2 @@
+# Two-space lines are significant Fountain dialogue continuation syntax.
+*.fountain whitespace=-blank-at-eol
