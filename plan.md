@@ -1,12 +1,12 @@
 # KING OF FOUNTAINS — implementation plan
 
-Status: planned, not implemented. Prepared 2026-11-30.
+Status: implemented as a local macOS app on 2026-11-30. Native validation results and remaining release checks are recorded in [docs/validation.md](docs/validation.md). The requirements below remain the product contract.
 
 ## 1. Product and scope
 
 Build a small macOS app for writers who keep screenplays as local Fountain files and edit them in an external text editor. The central loop is **open → read → edit elsewhere → save → see the updated screenplay**. The preview must interpret Fountain correctly, remain responsive, and make malformed markup easy to locate and repair.
 
-The current deliverable is a local Git repository, this plan, README, ignore rules, and finished logo artwork. Implementation begins in the milestones below; no runtime or benchmark claims are made yet.
+The deliverable is now a runnable `.app`, the `kof` launcher, a local release ZIP, original fixtures, and automated Go/native checks. Build with `make build`; measured results and explicit verification gaps are maintained in `docs/validation.md`.
 
 ### Required for v1
 
@@ -235,3 +235,18 @@ A user can open a local Fountain screenplay, see every supported element with th
 | Feature growth undermines a small viewer | Keep editing, export, outlines, and cloud features behind the core open/render/watch/repair milestone. |
 
 Revisit only after evidence: font metrics/margins from visual fixtures, exact parser/work budgets, debounce values from editor tests, and minimum supported Go release from the actual build. These are implementation refinements, not unanswered product requirements.
+
+## 11. Implementation record — 2026-11-30
+
+The native shell/launcher, source-preserving parser, offline measured layout, live watch pipeline, repair/reading UI, diagnostic runner, and packaging are implemented. This records shipped functionality, not a blanket claim that every manual release gate above has passed.
+
+Implementation refinements established by tests:
+
+- Go 1.26.5, fsnotify 1.9.0, and x/sys 0.13.0 are pinned; Courier Prime 3.018 files are identified by SHA-256.
+- macOS fsnotify follows symlinks and can miss replacement of an already-known alias. A shared raw kqueue directory listener supplements it with event-triggered path metadata comparisons; there is no idle file polling. Grandparent recovery watches use raw directory events to avoid opening every neighboring file.
+- Reads use nonblocking open before checking regular-file type, so a FIFO cannot occupy a render worker indefinitely. Snapshot identity is checked against both selected and resolved paths.
+- Measured prefix splitting handles oversized action/speech/dual/title blocks without recursive page-budget shrinkage. Original-byte diagnostics map to UTF-16 display offsets across page fragments.
+- Warnings are conservative: unfinished dialogue parentheticals are implemented; speculative unmatched-emphasis warnings remain withheld. Unknown title metadata stays available in Source.
+- Native callbacks queue controller work off the AppKit thread; repeated zoom layout notifications cannot overwrite the last-good source snapshot.
+
+See [README.md](README.md) for executable commands and [docs/validation.md](docs/validation.md) for actual evidence, timings, and remaining manual/platform checks.

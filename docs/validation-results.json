@@ -1,0 +1,434 @@
+{
+  "date": "2026-11-30",
+  "platform": "macOS 26.6.2 (25G83), Apple M3 Pro, 36 GB",
+  "toolchain": "Go 1.26.5; Apple Command Line Tools clang 21",
+  "suites": {
+    "native_stress": {
+      "passed": true,
+      "assertions": [
+        {
+          "name": "initial fonts loaded",
+          "passed": true
+        },
+        {
+          "name": "initial pages have no overflow",
+          "passed": true
+        },
+        {
+          "name": "initial produced pages",
+          "passed": true
+        },
+        {
+          "name": "script source stays inert",
+          "passed": true
+        },
+        {
+          "name": "author-only material excluded",
+          "passed": true
+        },
+        {
+          "name": "find crosses emphasis boundaries",
+          "passed": true
+        },
+        {
+          "name": "select all excludes source-only material and chrome",
+          "passed": true
+        },
+        {
+          "name": "zoom preserves pagination and text",
+          "passed": true
+        },
+        {
+          "name": "narrow windows preserve physical pagination",
+          "passed": true
+        },
+        {
+          "name": "dark theme preserves page geometry",
+          "passed": true
+        },
+        {
+          "name": "light theme preserves page geometry",
+          "passed": true
+        },
+        {
+          "name": "system theme preserves page geometry",
+          "passed": true
+        },
+        {
+          "name": "recoverable syntax exposes issues",
+          "passed": true
+        },
+        {
+          "name": "source inspector exposes repair",
+          "passed": true
+        },
+        {
+          "name": "repair clears current diagnostics",
+          "passed": true
+        },
+        {
+          "name": "long dual dialogue fonts loaded",
+          "passed": true
+        },
+        {
+          "name": "long dual dialogue pages have no overflow",
+          "passed": true
+        },
+        {
+          "name": "long dual dialogue produced pages",
+          "passed": true
+        },
+        {
+          "name": "long dual dialogue spans pages",
+          "passed": true
+        },
+        {
+          "name": "both dual dialogue columns survive every page split",
+          "passed": true
+        },
+        {
+          "name": "long metadata fonts loaded",
+          "passed": true
+        },
+        {
+          "name": "long metadata pages have no overflow",
+          "passed": true
+        },
+        {
+          "name": "long metadata produced pages",
+          "passed": true
+        },
+        {
+          "name": "reload preserves source selection and reading anchor",
+          "passed": true
+        },
+        {
+          "name": "empty screenplay is valid",
+          "passed": true
+        },
+        {
+          "name": "older result cannot replace latest revision",
+          "passed": true
+        },
+        {
+          "name": "1 MiB stress fonts loaded",
+          "passed": true
+        },
+        {
+          "name": "1 MiB stress pages have no overflow",
+          "passed": true
+        },
+        {
+          "name": "1 MiB stress produced pages",
+          "passed": true
+        },
+        {
+          "name": "closed native document is released",
+          "passed": true
+        }
+      ],
+      "samples": [
+        {
+          "name": "initial",
+          "milliseconds": 88.187,
+          "bytes": 8294,
+          "pages": 11
+        },
+        {
+          "name": "diagnostics",
+          "milliseconds": 4.072,
+          "bytes": 66,
+          "pages": 1
+        },
+        {
+          "name": "repaired",
+          "milliseconds": 1.331,
+          "bytes": 69,
+          "pages": 1
+        },
+        {
+          "name": "long-dialogue",
+          "milliseconds": 216.279,
+          "bytes": 126014,
+          "pages": 47
+        },
+        {
+          "name": "long-title",
+          "milliseconds": 11.133,
+          "bytes": 14094,
+          "pages": 7
+        },
+        {
+          "name": "anchor-before",
+          "milliseconds": 10.964,
+          "bytes": 5700,
+          "pages": 4
+        },
+        {
+          "name": "anchor-after",
+          "milliseconds": 9.206,
+          "bytes": 5733,
+          "pages": 4
+        },
+        {
+          "name": "empty",
+          "milliseconds": 1.695,
+          "bytes": 0,
+          "pages": 1
+        },
+        {
+          "name": "latest-revision",
+          "milliseconds": 29.38,
+          "bytes": 21,
+          "pages": 1
+        },
+        {
+          "name": "stress-1MiB",
+          "milliseconds": 12057.991,
+          "bytes": 1049274,
+          "pages": 919
+        }
+      ],
+      "metrics": {}
+    },
+    "native_live_watch": {
+      "passed": true,
+      "assertions": [
+        {
+          "name": "250 KiB screenplay fonts loaded",
+          "passed": true
+        },
+        {
+          "name": "250 KiB screenplay pages have no overflow",
+          "passed": true
+        },
+        {
+          "name": "250 KiB screenplay produced pages",
+          "passed": true
+        },
+        {
+          "name": "opening does not modify screenplay bytes",
+          "passed": true
+        },
+        {
+          "name": "normalized path focuses existing window",
+          "passed": true
+        },
+        {
+          "name": "symlink alias focuses existing window",
+          "passed": true
+        },
+        {
+          "name": "save 00 reaches native view",
+          "passed": true
+        },
+        {
+          "name": "save 01 reaches native view",
+          "passed": true
+        },
+        {
+          "name": "save 02 reaches native view",
+          "passed": true
+        },
+        {
+          "name": "save 03 reaches native view",
+          "passed": true
+        },
+        {
+          "name": "save 04 reaches native view",
+          "passed": true
+        },
+        {
+          "name": "save 05 reaches native view",
+          "passed": true
+        },
+        {
+          "name": "save 06 reaches native view",
+          "passed": true
+        },
+        {
+          "name": "save 07 reaches native view",
+          "passed": true
+        },
+        {
+          "name": "save 08 reaches native view",
+          "passed": true
+        },
+        {
+          "name": "save 09 reaches native view",
+          "passed": true
+        },
+        {
+          "name": "save 10 reaches native view",
+          "passed": true
+        },
+        {
+          "name": "save 11 reaches native view",
+          "passed": true
+        },
+        {
+          "name": "deletion retains last successful view",
+          "passed": true
+        },
+        {
+          "name": "recreation resumes live updates",
+          "passed": true
+        },
+        {
+          "name": "stable empty save becomes an empty screenplay",
+          "passed": true
+        },
+        {
+          "name": "live malformed source has current diagnostics",
+          "passed": true
+        },
+        {
+          "name": "external repair clears native diagnostics",
+          "passed": true
+        },
+        {
+          "name": "retargeted symlink loads new target",
+          "passed": true
+        },
+        {
+          "name": "native watch sessions close cleanly",
+          "passed": true
+        }
+      ],
+      "samples": [
+        {
+          "name": "open-call",
+          "milliseconds": 0.064,
+          "bytes": 256039
+        },
+        {
+          "name": "native-window-open",
+          "milliseconds": 197.888,
+          "bytes": 256039
+        },
+        {
+          "name": "webkit-ready",
+          "milliseconds": 266.017,
+          "bytes": 256039
+        },
+        {
+          "name": "open-250KiB",
+          "milliseconds": 2418.086,
+          "bytes": 256039,
+          "pages": 168
+        },
+        {
+          "name": "direct-save",
+          "milliseconds": 464.189,
+          "bytes": 256049
+        },
+        {
+          "name": "atomic-save",
+          "milliseconds": 443.595,
+          "bytes": 256049
+        },
+        {
+          "name": "direct-save",
+          "milliseconds": 451.575,
+          "bytes": 256049
+        },
+        {
+          "name": "atomic-save",
+          "milliseconds": 432.404,
+          "bytes": 256049
+        },
+        {
+          "name": "direct-save",
+          "milliseconds": 434.945,
+          "bytes": 256049
+        },
+        {
+          "name": "atomic-save",
+          "milliseconds": 447.899,
+          "bytes": 256049
+        },
+        {
+          "name": "direct-save",
+          "milliseconds": 452.812,
+          "bytes": 256049
+        },
+        {
+          "name": "atomic-save",
+          "milliseconds": 448.845,
+          "bytes": 256049
+        },
+        {
+          "name": "direct-save",
+          "milliseconds": 718.943,
+          "bytes": 256049
+        },
+        {
+          "name": "atomic-save",
+          "milliseconds": 443.951,
+          "bytes": 256049
+        },
+        {
+          "name": "direct-save",
+          "milliseconds": 450.945,
+          "bytes": 256049
+        },
+        {
+          "name": "atomic-save",
+          "milliseconds": 443.232,
+          "bytes": 256049
+        },
+        {
+          "name": "save-to-visible-p95",
+          "milliseconds": 718.943,
+          "bytes": 256039
+        }
+      ],
+      "metrics": {}
+    },
+    "missing_fonts": {
+      "passed": true,
+      "assertions": [
+        {
+          "name": "missing fonts produce visible failure",
+          "passed": true
+        }
+      ],
+      "samples": null,
+      "metrics": {}
+    },
+    "idle": {
+      "passed": true,
+      "assertions": [
+        {
+          "name": "initial fonts loaded",
+          "passed": true
+        },
+        {
+          "name": "initial pages have no overflow",
+          "passed": true
+        },
+        {
+          "name": "initial produced pages",
+          "passed": true
+        },
+        {
+          "name": "script source stays inert",
+          "passed": true
+        }
+      ],
+      "samples": [
+        {
+          "name": "initial",
+          "milliseconds": 63.135,
+          "bytes": 1188,
+          "pages": 3
+        }
+      ],
+      "metrics": {
+        "idle_sample_seconds": 30.001398708,
+        "native_process_idle_cpu_percent": 0.09636553626805551,
+        "native_process_max_rss_bytes": 116244480
+      }
+    }
+  }
+}

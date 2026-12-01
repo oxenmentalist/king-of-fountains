@@ -1,2 +1,4 @@
 # Two-space lines are significant Fountain dialogue continuation syntax.
 *.fountain whitespace=-blank-at-eol
+# Preserve the upstream font license byte-for-byte.
+internal/render/fonts/OFL.txt whitespace=-blank-at-eol

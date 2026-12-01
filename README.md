@@ -1,42 +1,102 @@
 <p align="center">
-  <img src="assets/king-of-fountains-logo.png" alt="KING OF FOUNTAINS — a crowned fountain pen with teal water jets" width="440">
+  <img src="assets/king-of-fountains-logo.png" alt="KING OF FOUNTAINS — a crowned fountain pen with teal water jets" width="360">
 </p>
 
 # KING OF FOUNTAINS
 
-A lightweight, local Fountain screenplay viewer for macOS. Open a script, see it laid out as a screenplay, and watch the preview follow saves from your favorite editor.
+A small, read-only Fountain screenplay viewer for macOS. Open a local script, read paginated screenplay pages, edit in your favorite editor, and see saved changes appear automatically.
 
-**Status: planning.** This repository contains the implementation plan and visual identity. The application, launcher, and build commands have not been implemented yet.
+The app uses Go, native AppKit windows and menus, and the system WebKit renderer. It runs offline, bundles Courier Prime, and never rewrites screenplay files. No server, account, Node.js, or separately installed runtime is needed to run the packaged app.
 
-## The intended experience
+## Run the release ZIP
 
-1. Open a `.fountain` file from Finder, the Open dialog, or the planned `kof` launcher.
-2. Read properly formatted screenplay pages, including title pages, character cues, dialogue, and dual dialogue.
-3. Edit and save in your usual editor. The preview updates automatically while preserving your place and zoom.
-4. Repair highlighted markup problems using precise source locations and an **Open in editor…** action. Problems clear on the next successful reload.
+Extract the ZIP and open **KING OF FOUNTAINS.app**, or run the adjacent launcher with `./kof path/to/script.fountain`. Move the app to your Applications folder if desired. No Go installation is needed. The following build commands are for a source checkout.
 
-Planned command-line interface — not available yet:
+## Build and run
+
+Requires macOS 13+, Apple Command Line Tools (`xcode-select --install`), and Go. The repository selects Go 1.26.5. Apple silicon is tested; Intel and macOS 13 itself have not been validated. See [validation results](docs/validation.md) for the tested machine and limits.
 
 ```sh
-kof screenplay.fountain
-kof "drafts/The Last Fountain.fountain"
-kof -- -untitled.fountain
+make build
+open "build/KING OF FOUNTAINS.app"
+./build/kof testdata/integration/the-last-fountain.fountain
+./build/kof "drafts/The Last Fountain.fountain"
+./build/kof -- -untitled.fountain
 ```
 
-Fountain is deliberately forgiving. Unrecognized text remains visible, usually as action. Vermilion underlines, gutter icons, and an issue list identify broken explicit markup; amber warnings identify likely mistakes. Every issue includes source lines and a repair suggestion. Color is never the only signal. See the [official syntax and error handling](https://fountain.io/syntax/).
+`build/KING OF FOUNTAINS.app` and `build/kof` are the runnable deliverables. The launcher uses exact argument passing, so spaces and Unicode are supported. Use `--` for a filename that starts with a dash.
 
-## A sibling to King of Lunch
+To install for your user:
 
-The planned stack follows [King of Lunch](https://github.com/oxenmentalist/king-of-lunch): Go, a thin Objective-C/cgo bridge to AppKit, and the system WebKit renderer. Kanagawa Wave and Lotus themes, native menus, selectable text, and keyboard navigation keep the same restrained feel. Fountain parsing, screenplay layout, continuous file watching, and repair diagnostics are specific to this app.
+```sh
+make install
+# Defaults: ~/Applications/KING OF FOUNTAINS.app and ~/.local/bin/kof
+# Add ~/.local/bin to your shell's PATH if needed.
+```
 
-Target: **macOS 13+**. Initial validation will target Apple silicon. The build will require Go and Apple Command Line Tools; the packaged app will read offline without a bundled browser engine or Node.js. Exact build prerequisites and Intel validation will be documented when implementation exists.
+Custom locations are supported with `make install APP_DIR="…" BIN_DIR="…"`. The installer writes a small `kof.app-path` sidecar beside the launcher. It does not change default file associations. Finder **Open With**, the app's **Open…** dialog, and dropping a file on a document window also work. Explicitly selected plain-text scripts are accepted; the bundle registers only `.fountain`.
 
-The logo shares King of Lunch's gold, ivory lettering, and bold outline, but uses a crowned pen nib and teal fountain silhouette. The artwork is an original generated companion mark. Its provenance and generation prompt are recorded in [assets/README.md](assets/README.md).
+To create a distributable local ZIP:
 
-## Start here
+```sh
+make package
+```
 
-- [Implementation plan](plan.md): scope, architecture, rendering contract, diagnostics, live reload, milestones, and acceptance tests.
-- [Primary logo](assets/king-of-fountains-logo.png): transparent PNG used above.
-- [.gitignore](.gitignore): Go/macOS build outputs, temporary files, and local signing material.
+The ZIP in `dist/` contains the app, launcher, README, and licenses. Builds are ad-hoc signed for personal use, not Developer ID signed or notarized. The native diagnostic runner is excluded.
 
-The first implementation milestone is a small native shell that opens a local file, followed by a source-preserving parser and a real WebKit layout prototype. There is no installer or runnable app in this planning repository.
+## Read, edit, repair
+
+One normalized file opens in one native window. The viewer follows direct writes, atomic replacement saves, deletion/recreation, and symlink retargeting on local filesystems. Missing, unreadable, oversized, invalid UTF-8, or failed layouts retain the previous completed view and display a persistent explanation. A stable empty file is valid.
+
+Use **Open in Editor** to choose your editor application. The choice is remembered, and **Choose Editor…** changes it. The app opens the file through macOS without shell interpolation. Generic editors may not support line jumping; the inspector's **Copy location** copies `path:line:column`.
+
+The **Issues** control opens a docked inspector with exact source lines, Unicode-aware line/column positions, marked problem ranges, and manual repair suggestions. **Source** exposes the original file, including notes, boneyards, sections, and synopses. Fix the source externally and save; the screenplay and diagnostics update together.
+
+Fountain is permissive. Unrecognized prose remains action, unclosed explicit constructs remain visible, and diagnostics are deliberately conservative. The initial warning rule detects unfinished dialogue parentheticals; there is no speculative emphasis, spelling, or story lint.
+
+| Shortcut | Action |
+| --- | --- |
+| Cmd-O | Open |
+| Cmd-R | Reload immediately |
+| Cmd-E | Open in chosen editor |
+| Cmd-F / Cmd-G / Cmd-Shift-G | Find / next / previous |
+| Cmd-+ / Cmd-- / Cmd-0 | Zoom in / out / actual size |
+| Cmd-9 | Fit width |
+| Cmd-I / Cmd-U | Issues / source |
+| Cmd-Option-] / Cmd-Option-[ | Next / previous issue |
+| `gg` / `G` | Beginning / end |
+| Ctrl-U / Ctrl-D | Half-page up / down |
+
+System appearance is the default; **View → Appearance** persists a Light or Dark override across windows. Text remains selectable. Zoom scales complete pages from 50% to 200%; resizing and theme changes do not alter line breaks or page count.
+
+## Screenplay layout and limits
+
+All official Fountain element families are interpreted, including title metadata, forced elements, scene numbers, dual dialogue, lyrics, inline emphasis, and hidden author material. Output follows the explicit page policy in [plan.md](plan.md): US Letter, Courier Prime 12 pt, conventional margins, measured automatic pagination, and authored page breaks. Long action, speech, dual dialogue, and metadata split into complete page fragments.
+
+Page counts can differ from other screenplay software. The app adds no automatic `(MORE)` or `(CONT'D)` marks. It does not edit, print/export PDF, or import Final Draft files.
+
+Local filesystems are the supported watch target. Network shares and provider-backed placeholders may require manual reload. Limits are 8 MiB input, 150,000 source lines/nodes, 50,000 top-level blocks, 10,000 issues, 32 MiB rendered markup, 5,000 pages, and bounded parsing/layout work. Input that exceeds a limit produces a visible failure instead of replacing the last view. Unsupported Unicode glyphs use measured system font fallback.
+
+## Validation and development
+
+```sh
+make test    # Go unit, golden, integration, and launcher tests
+make race    # Go pipeline/parser/renderer race checks
+make fuzz    # Bounded parser fuzzing
+make check   # Actual AppKit/WKWebView integration checks; graphical session required
+make package # Build, icon export, signing verification, ZIP
+```
+
+For individual native measurements:
+
+```sh
+./build/kof-check --snapshot build/screenplay.png
+./build/kof-check --fixture testdata/integration/the-last-fountain.fountain
+./build/kof-check --stress
+./build/kof-check --missing-fonts
+./build/kof-check --live-watch
+```
+
+Native checks need access to macOS window services. A restricted execution sandbox can prevent them from starting; run them in a normal graphical terminal. Build caches stay in the ignored `.cache/` directory. Native timings and unverified manual release checks are recorded honestly in [docs/validation.md](docs/validation.md).
+
+The architecture follows [King of Lunch](https://github.com/oxenmentalist/king-of-lunch), with original Fountain parsing, pagination, and watch/session code. The app is MIT licensed. Dependency, palette, and font notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md); artwork provenance is in [assets/README.md](assets/README.md).
