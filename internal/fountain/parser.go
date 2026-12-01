@@ -27,6 +27,8 @@ type parser struct {
 	hidden              []hiddenRange
 	serial, nodes, work int
 	err                 error
+	initialIssueStarts  []int
+	displayMapped       map[string]mapped
 }
 
 // Parse accepts UTF-8 with optional BOM, and LF, CRLF, or CR newlines.
@@ -67,6 +69,9 @@ func Parse(input []byte) (*Document, error) {
 	p.offsets = append(p.offsets, len(input))
 	p.normalized = b.String()
 	p.scanHidden()
+	for _, issue := range p.doc.Issues {
+		p.initialIssueStarts = append(p.initialIssueStarts, issue.Range.Start)
+	}
 	visible := p.visible(0, len(p.normalized))
 	for start := 0; start < len(visible.text); {
 		end := strings.IndexByte(visible.text[start:], '\n')
@@ -166,6 +171,19 @@ func (p *parser) block(kind string, a, b int, v mapped) Block {
 		return Block{ID: fmt.Sprintf("b%d", p.serial), Kind: kind, Text: v.text, Span: p.span(a, b)}
 	}
 	inlines := p.inlines(v, 0)
+	span := p.span(a, b)
+	issueIndex := sort.SearchInts(p.initialIssueStarts, span.Start)
+	needsMapping := kind == "character" || issueIndex < len(p.initialIssueStarts) && p.initialIssueStarts[issueIndex] <= span.End
+	if n := len(p.doc.Issues); n > 0 {
+		latest := p.doc.Issues[n-1]
+		needsMapping = needsMapping || latest.Range.Start >= span.Start && latest.Range.Start <= span.End
+	}
+	if needsMapping && len(v.offsets) > 0 {
+		if p.displayMapped == nil {
+			p.displayMapped = make(map[string]mapped)
+		}
+		p.displayMapped[fmt.Sprintf("b%d", p.serial)] = v
+	}
 	return Block{ID: fmt.Sprintf("b%d", p.serial), Kind: kind, Text: plain(inlines), Span: p.span(a, b), Inlines: inlines}
 }
 func (p *parser) issue(code, severity, message, suggestion string, a, b int) {
@@ -203,6 +221,7 @@ func (p *parser) attachIssues() {
 		issue.BlockID = leaves[j].ID
 	}
 	sort.SliceStable(p.doc.Issues, func(i, j int) bool { return p.doc.Issues[i].Range.Start < p.doc.Issues[j].Range.Start })
+	p.cacheDisplayOffsets(leaves)
 }
 func (p *parser) blankBefore(i int) bool {
 	for j := i - 1; j >= 0; j-- {

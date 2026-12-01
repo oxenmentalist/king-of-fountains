@@ -404,3 +404,57 @@ func BenchmarkLongMultiline(b *testing.B) {
 		})
 	}
 }
+
+func TestDiagnosticDisplayOffsets(t *testing.T) {
+	cases := []struct{ source, visiblePrefix string }{
+		{"A [[unfinished", "A "},
+		{"\ufeff!😀\t**quiet** \\* [[unfinished\r\n", "😀    quiet * "},
+		{"A [[valid hidden note]] *bell* [[unfinished", "A  bell "},
+		{"MARA\r\n   (unfinished\r\nYes.", ""},
+		{"@小雨 ^\nYes.", "小雨"},
+	}
+	for _, c := range cases {
+		t.Run(c.source, func(t *testing.T) {
+			d := parse(t, c.source)
+			if len(d.Issues) != 1 {
+				t.Fatal(d.Issues)
+			}
+			issue := d.Issues[0]
+			start, ok := d.DisplayOffset(issue.BlockID, issue.Range.Start)
+			if !ok {
+				t.Fatal("missing diagnostic display map")
+			}
+			want := 0
+			for _, r := range c.visiblePrefix {
+				if r > 0xffff {
+					want += 2
+				} else {
+					want++
+				}
+			}
+			if start != want {
+				t.Fatalf("display offset %d, want %d (%q)", start, want, c.visiblePrefix)
+			}
+			end, ok := d.DisplayOffset(issue.BlockID, issue.Range.End)
+			if !ok || end < start {
+				t.Fatalf("end offset %d %v", end, ok)
+			}
+			if issue.Code == "unclosed-note" && end != start+2 {
+				t.Fatalf("marker end %d, want %d", end, start+2)
+			}
+			if issue.Code == "orphan-dual" && end != start {
+				t.Fatal("hidden caret must map to insertion boundary")
+			}
+			if _, ok := d.DisplayOffset("unknown", 0); ok {
+				t.Fatal("invented source map")
+			}
+		})
+	}
+	source := strings.Repeat("A *quiet* fountain.\n", 12000) + "A [[unfinished"
+	d := parse(t, source)
+	issue := d.Issues[0]
+	offset, ok := d.DisplayOffset(issue.BlockID, issue.Range.Start)
+	if !ok || offset != len(strings.Repeat("A quiet fountain.\n", 12000))+2 {
+		t.Fatalf("long block offset %d %v", offset, ok)
+	}
+}

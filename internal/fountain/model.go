@@ -44,10 +44,11 @@ type Issue struct {
 	Range      Range  `json:"range"`
 }
 type Document struct {
-	Source     string  `json:"source"`
-	Blocks     []Block `json:"blocks"`
-	Issues     []Issue `json:"issues"`
-	lineStarts []int
+	Source         string  `json:"source"`
+	Blocks         []Block `json:"blocks"`
+	Issues         []Issue `json:"issues"`
+	lineStarts     []int
+	displayOffsets map[string]map[int]int
 }
 
 // Location returns one-based Unicode scalar coordinates. A tab is one scalar.
@@ -107,4 +108,13 @@ func originalLineStarts(s string) []int {
 		}
 	}
 	return a
+}
+
+// DisplayOffset returns a UTF-16 offset into a diagnostic's related visible
+// leaf block. Only diagnostic Range.Start and Range.End boundaries are cached;
+// false means this is not a known diagnostic boundary for the requested block.
+// Markup that does not render maps to the nearest visible insertion boundary.
+func (d *Document) DisplayOffset(blockID string, originalByte int) (int, bool) {
+	value, ok := d.displayOffsets[blockID][originalByte]
+	return value, ok
 }
