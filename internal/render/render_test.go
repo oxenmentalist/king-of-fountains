@@ -164,3 +164,57 @@ func BenchmarkManyDiagnostics(b *testing.B) {
 		}
 	}
 }
+
+func TestOutlinePreservesHierarchyAndSourceLocations(t *testing.T) {
+	source := "\ufeffTitle: Test\r\n\r\nINT. BEFORE - DAY #A1#\r\n\r\n# Act One\r\n\r\n### Sequence\r\n\r\n.INT. **CAFÉ** [[private]] - DAY #12#\r\n\r\n= Not a scene\r\n/* INT. HIDDEN - DAY */\r\n\r\n# Act Two\r\n\r\nEXT. END - NIGHT\r\n"
+	p := rendered(t, source)
+	if len(p.Outline) != 6 {
+		t.Fatalf("outline: %+v", p.Outline)
+	}
+	wantParents := []int{-1, -1, 1, 2, -1, 4}
+	wantLines := []int{3, 5, 7, 9, 14, 16}
+	for i, e := range p.Outline {
+		if e.Parent != wantParents[i] || e.Line != wantLines[i] {
+			t.Errorf("entry %d: %+v", i, e)
+		}
+		if strings.Contains(e.Title, "private") || strings.Contains(e.Title, "**") {
+			t.Errorf("author markup in outline: %+v", e)
+		}
+	}
+	if p.Outline[0].Number != "A1" || p.Outline[3].Number != "12" {
+		t.Fatal("scene numbers lost")
+	}
+	if strings.Contains(p.HTML, "Act One") {
+		t.Fatal("outline leaked into screenplay")
+	}
+}
+
+func TestOutlineKeysSurviveSourceOffsetChanges(t *testing.T) {
+	source := "# Act\n\nINT. ROOM - DAY\n\nAction.\n\nINT. ROOM - DAY\n"
+	before, after := rendered(t, source), rendered(t, "!Inserted action.\n\n"+source)
+	for i, e := range before.Outline {
+		if e.Key != after.Outline[i].Key {
+			t.Fatalf("entry %d key changed", i)
+		}
+	}
+	if before.Outline[1].Key == before.Outline[2].Key {
+		t.Fatal("duplicate scene headings share identity")
+	}
+	if before.Outline[1].ID == after.Outline[1].ID {
+		t.Fatal("test did not shift source block ids")
+	}
+}
+
+func TestOutlineExcludesHiddenScenesAndEscapesPayload(t *testing.T) {
+	p := rendered(t, "/*\nINT. HIDDEN - DAY\n*/\n\n[[EXT. PRIVATE - NIGHT]]\n\n.INT. <script>alert(1)</script>\n")
+	if len(p.Outline) != 1 || p.Outline[0].Title != "INT. <script>alert(1)</script>" {
+		t.Fatalf("outline: %+v", p.Outline)
+	}
+	raw, err := json.Marshal(p)
+	if err != nil || strings.Contains(string(raw), "<script>") {
+		t.Fatal("outline JSON contains unescaped markup")
+	}
+	if len(rendered(t, "").Outline) != 0 {
+		t.Fatal("empty script has outline entries")
+	}
+}

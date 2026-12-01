@@ -1,11 +1,13 @@
 package main
 
 import (
+	"fmt"
 	"os"
 	"runtime"
 	"sync"
 
 	"github.com/oxenmentalist/king-of-fountains/internal/app"
+	"github.com/oxenmentalist/king-of-fountains/internal/follow"
 	"github.com/oxenmentalist/king-of-fountains/internal/native"
 	"github.com/oxenmentalist/king-of-fountains/internal/render"
 )
@@ -14,6 +16,8 @@ type nativeUI struct{}
 
 func (nativeUI) Show(id uint64, path string)                { native.Show(id, path) }
 func (nativeUI) Focus(id uint64)                            { native.Focus(id) }
+func (nativeUI) Follow(id uint64, line int)                 { native.Follow(id, line) }
+func (nativeUI) Unchanged(id, revision uint64)              { native.Unchanged(id, revision) }
 func (nativeUI) Close(id uint64)                            { native.Close(id) }
 func (nativeUI) Begin(id, revision uint64)                  { native.Begin(id, revision) }
 func (nativeUI) Update(id, revision uint64, payload string) { native.Update(id, revision, payload) }
@@ -23,6 +27,12 @@ func main() {
 	runtime.LockOSThread()
 	controller := app.New(nativeUI{})
 	defer controller.Shutdown()
+	bridge, err := follow.Listen(controller.Follow)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "Neovim follow unavailable:", err)
+	} else {
+		defer bridge.Close()
+	}
 	handle := func(event native.Event) {
 		switch event.Kind {
 		case "ready":

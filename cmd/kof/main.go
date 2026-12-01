@@ -6,7 +6,10 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strconv"
 	"strings"
+
+	"github.com/oxenmentalist/king-of-fountains/internal/follow"
 )
 
 func main() {
@@ -17,8 +20,15 @@ func main() {
 }
 func run(args []string) error {
 	if len(args) == 1 && (args[0] == "--help" || args[0] == "-h") {
-		fmt.Println("Usage: kof [--] <path.fountain>\nOpen a local Fountain screenplay in KING OF FOUNTAINS.")
+		fmt.Println("Usage: kof [--] <path.fountain>\n       kof --follow --line N [--] <path.fountain>\nOpen a local Fountain screenplay, or follow a saved-source line in an already-open viewer without activating it.")
 		return nil
+	}
+	if len(args) > 0 && args[0] == "--follow" {
+		path, line, err := parseFollow(args[1:])
+		if err != nil {
+			return err
+		}
+		return follow.Send(path, line)
 	}
 	path, err := parsePath(args)
 	if err != nil {
@@ -42,6 +52,17 @@ func run(args []string) error {
 		return fmt.Errorf("could not open KING OF FOUNTAINS; build the app beside kof or run make install: %w", err)
 	}
 	return nil
+}
+func parseFollow(args []string) (string, int, error) {
+	if len(args) < 3 || args[0] != "--line" {
+		return "", 0, fmt.Errorf("usage: kof --follow --line N [--] <path.fountain>")
+	}
+	line, err := strconv.Atoi(args[1])
+	if err != nil || line < 1 || line > follow.MaxLine {
+		return "", 0, fmt.Errorf("line must be between 1 and %d", follow.MaxLine)
+	}
+	path, err := parsePath(args[2:])
+	return path, line, err
 }
 func parsePath(args []string) (string, error) {
 	if len(args) > 0 && args[0] == "--" {

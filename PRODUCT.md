@@ -16,7 +16,7 @@ Writers reading local Fountain screenplays while editing in another application.
 
 ## Capabilities and constraints
 
-Read-only and offline. One document per native window. Source-preserving Fountain interpretation, measured screenplay pages, live reload, recoverable diagnostics, and precise source inspection. No integrated editor, export, cloud, or accounts. The complete user-approved scope and acceptance contract are in plan.md.
+Read-only and offline. One document per native window. Source-preserving Fountain interpretation, measured screenplay pages, live reload, recoverable diagnostics, and precise source inspection. Collapsible scene navigation, optional Neovim cursor following, and PDF export for finished drafts. No integrated editor, cloud, or accounts. The complete user-approved scope and acceptance contract are in plan.md.
 
 ## Brand commitments
 

@@ -295,6 +295,8 @@ func (s *suite) run(snapshot, fixturePath string, stress, missingFonts bool, idl
 	s.evaluate("true")
 	last := s.inspect()
 	s.check("older result cannot replace latest revision", last["revision"] == current["revision"] && s.evaluate(`document.querySelector('#pages').textContent.includes('THE LATEST REVISION')`) == true, last)
+	s.checkNavigation(snapshot)
+	s.checkPDF()
 	if stress {
 		unit := "EXT. GARDEN - DAY\n\n!" + strings.Repeat("A traveler crosses the garden, listening to the fountains and waiting for the morning light. ", 12) + "\n\n===\n\n"
 		src := strings.Repeat(unit, (1<<20)/len(unit)+1)
@@ -402,6 +404,8 @@ func main() {
 type checkUI struct{ events chan native.Event }
 
 func (u checkUI) Show(id uint64, path string)           { native.Show(id, path) }
+func (u checkUI) Unchanged(id, rev uint64)              { native.Unchanged(id, rev) }
+func (u checkUI) Follow(id uint64, line int)            { native.Follow(id, line) }
 func (u checkUI) Focus(id uint64)                       { native.Focus(id) }
 func (u checkUI) Close(id uint64)                       { native.Close(id) }
 func (u checkUI) Begin(id, rev uint64)                  { native.Begin(id, rev) }
@@ -501,6 +505,17 @@ func (s *suite) runLiveWatch() {
 	writeFile(path, "INT. ROOM - DAY\n\n[[repaired note]]\n")
 	s.wait("loaded", id, 0)
 	s.check("external repair clears native diagnostics", number(s.inspect()["issues"]) == 0, nil)
+	followSource := "INT. FIRST ROOM - DAY\n\nA room.\n\n===\n\nEXT. SECOND SCENE - NIGHT\n\nA street.\n"
+	writeFile(path, followSource)
+	s.wait("loaded", id, 0)
+	s.check("saved document accepts cursor locations through aliases", s.controller.Follow(alias, 7), nil)
+	s.check("controller cursor update reaches native scene navigation", s.evaluate(`document.querySelector('#outline-list [aria-current]').textContent.includes('SECOND SCENE')`) == true, nil)
+	writeFile(path, "!A new opening.\n\n"+followSource)
+	s.controller.Reload(id)
+	s.controller.Follow(path, 9)
+	s.wait("loaded", id, 0)
+	s.check("cursor following survives a source revision", s.evaluate(`KOF.inspect().followLine===9 && document.querySelector('#outline-list [aria-current]').textContent.includes('SECOND SCENE')`) == true, s.inspect())
+
 	native.Close(id)
 	s.wait("closed", id, 0)
 	s.wait("disposed", id, 0)

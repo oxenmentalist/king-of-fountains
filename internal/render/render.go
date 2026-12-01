@@ -34,7 +34,7 @@ func Shell() string {
 			data, _ := assets.ReadFile("fonts/CourierPrime-" + face.name + ".ttf")
 			fmt.Fprintf(&fonts, "@font-face{font-family:'Courier Prime';font-style:%s;font-weight:%s;src:url(data:font/ttf;base64,%s) format('truetype');font-display:block}", face.style, face.weight, base64.StdEncoding.EncodeToString(data))
 		}
-		shell = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>King of Fountains</title><style>` + fonts.String() + string(css) + `</style></head><body><div id="status" role="status" hidden><span id="status-text"></span><button type="button" data-action="reload">Retry</button></div><div id="findbar" hidden><label for="find-query">Find in screenplay</label><input id="find-query" type="search" autocomplete="off" spellcheck="false"><span id="find-result"></span><button type="button" id="find-previous" aria-label="Previous match">Previous</button><button type="button" id="find-next" aria-label="Next match">Next</button><button type="button" id="find-close" aria-label="Close find">Close</button></div><div id="workspace"><main id="reader" tabindex="0" aria-label="Screenplay"><div id="pages"><section class="welcome"><h1>King of Fountains</h1><p>Open a Fountain screenplay to begin reading.</p><button type="button" data-action="open">Open screenplay…</button><p class="hint">Your screenplay stays on your Mac. Edit in your favorite editor; saved changes appear here.</p></section></div></main><aside id="inspector" aria-label="Source inspector" hidden><header><h2 id="inspector-title">Issues</h2><button type="button" id="inspector-close" aria-label="Close source inspector">Close</button></header><nav class="inspector-tabs" aria-label="Inspector view"><button id="issues-tab" type="button">Issues</button><button id="source-tab" type="button">Source</button></nav><div id="issue-list"></div><section id="issue-detail"></section><pre id="source-view" tabindex="0" hidden></pre><footer><button type="button" data-action="editor">Open in editor…</button><button type="button" id="copy-location">Copy location</button></footer></aside></div></body></html>`
+		shell = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>King of Fountains</title><style>` + fonts.String() + string(css) + `</style></head><body><div id="status" role="status" hidden><span id="status-text"></span><button type="button" data-action="reload">Retry</button></div><div id="findbar" hidden><label for="find-query">Find in screenplay</label><input id="find-query" type="search" autocomplete="off" spellcheck="false"><span id="find-result"></span><button type="button" id="find-previous" aria-label="Previous match">Previous</button><button type="button" id="find-next" aria-label="Next match">Next</button><button type="button" id="find-close" aria-label="Close find">Close</button></div><div id="workspace"><aside id="outline" aria-label="Scene outline" hidden><header><h2>Outline</h2><button type="button" id="outline-close" aria-label="Hide scene outline">Hide</button></header><nav aria-label="Scenes and sections"><ul id="outline-list"></ul></nav><p id="outline-empty" hidden>No scene headings yet. Add an INT. or EXT. heading to your script.</p><footer><button type="button" id="follow-neovim" aria-pressed="true">Follow Neovim</button><p id="follow-status" role="status">Waiting for Neovim</p></footer></aside><main id="reader" tabindex="0" aria-label="Screenplay"><div id="pages"><section class="welcome"><h1>King of Fountains</h1><p>Open a Fountain screenplay to begin reading.</p><button type="button" data-action="open">Open screenplay…</button><p class="hint">Your screenplay stays on your Mac. Edit in your favorite editor; saved changes appear here.</p></section></div></main><aside id="inspector" aria-label="Source inspector" hidden><header><h2 id="inspector-title">Issues</h2><button type="button" id="inspector-close" aria-label="Close source inspector">Close</button></header><nav class="inspector-tabs" aria-label="Inspector view"><button id="issues-tab" type="button">Issues</button><button id="source-tab" type="button">Source</button></nav><div id="issue-list"></div><section id="issue-detail"></section><pre id="source-view" tabindex="0" hidden></pre><footer><button type="button" data-action="editor">Open in editor…</button><button type="button" id="copy-location">Copy location</button></footer></aside></div></body></html>`
 	})
 	return shell
 }
@@ -60,11 +60,12 @@ type issueView struct {
 	After         string `json:"after"`
 }
 type payload struct {
-	Revision uint64      `json:"revision"`
-	Path     string      `json:"path"`
-	HTML     string      `json:"html"`
-	Source   string      `json:"source"`
-	Issues   []issueView `json:"issues"`
+	Revision uint64         `json:"revision"`
+	Path     string         `json:"path"`
+	HTML     string         `json:"html"`
+	Source   string         `json:"source"`
+	Issues   []issueView    `json:"issues"`
+	Outline  []outlineEntry `json:"outline"`
 }
 
 // Payload encodes all source-bearing strings as JSON. html/template-style
@@ -79,7 +80,7 @@ func Payload(doc *fountain.Document, path string, revision uint64) (string, erro
 	if len(doc.Blocks) > 50000 {
 		return "", fmt.Errorf("screenplay exceeds the 50,000-block rendering limit")
 	}
-	p := payload{Revision: revision, Path: path, Source: doc.Source, Issues: make([]issueView, 0, len(doc.Issues))}
+	p := payload{Revision: revision, Path: path, Source: doc.Source, Outline: outline(doc), Issues: make([]issueView, 0, len(doc.Issues))}
 	issuesByID := map[string][]fountain.Issue{}
 	for _, issue := range doc.Issues {
 		issuesByID[issue.BlockID] = append(issuesByID[issue.BlockID], issue)

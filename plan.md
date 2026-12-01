@@ -1,6 +1,6 @@
 # KING OF FOUNTAINS — implementation plan
 
-Status: implemented as a local macOS app on 2026-11-30. Native validation results and remaining release checks are recorded in [docs/validation.md](docs/validation.md). The requirements below remain the product contract.
+Status: implemented as a local macOS app on 2026-11-30. Native validation results and remaining release checks are recorded in [docs/validation.md](docs/validation.md). The core requirements below remain the product contract, extended on 2026-12-01 with the navigation, Neovim following, and PDF features described below.
 
 ## 1. Product and scope
 
@@ -19,9 +19,16 @@ The deliverable is now a runnable `.app`, the `kof` launcher, a local release ZI
 - Work offline. Retain the last successfully loaded view when a read or reload fails and visibly identify it as stale.
 - Native menus, keyboard navigation, copy/select, find, manual reload, zoom, and System/Light/Dark appearance.
 
+### Added on 2026-12-01
+
+- Collapsible scene outline with Fountain section hierarchy, source-line mapping, scene numbers, and page references. Sidebar navigation preserves screenplay geometry.
+- Optional Neovim integration sends saved-buffer cursor locations through a private current-user Unix socket while the viewer runs. It follows existing documents without opening or activating windows. This is not an always-running service.
+- Native PDF export freezes the current completed layout, renders clean vector pages in an isolated WKWebView, and assembles US Letter pages with system CoreGraphics. Output omits all author-only material and viewer annotations. No new third-party dependency.
+- Unchanged source snapshots explicitly settle the new revision without repagination, keeping export availability and queued cursor following correct.
+
 ### Deferred
 
-An integrated editor, autosave, PDF export/printing, Final Draft import/export, collaborative writing, accounts, project databases, cloud services, mobile/Windows/Linux ports, plugins, screenplay-writing advice, and an always-running background service. An optional scene outline and recent-file persistence can follow the core loop. Automatic professional continuation marks and exact pagination parity with Final Draft are also outside v1.
+An integrated editor, autosave, direct printing, Final Draft import/export, collaborative writing, accounts, project databases, cloud services, mobile/Windows/Linux ports, general plugin infrastructure, screenplay-writing advice, and an always-running background service. Recent-file persistence can follow the core loop. Automatic professional continuation marks and exact pagination parity with Final Draft are also outside v1.
 
 Local filesystems are the supported live-watch target. Network shares and provider-backed placeholders may require manual reload; expose watcher limitations instead of silently claiming live updates. Do not change default file associations during installation.
 
@@ -232,7 +239,7 @@ A user can open a local Fountain screenplay, see every supported element with th
 | Atomic saves and stale asynchronous callbacks | Parent-directory watching, immutable snapshots, generation checks at native and layout boundaries. |
 | Updates move the reader | Source/block-aware anchors and selection mapping; regression tests with edits above the viewport. |
 | Font metrics or OS WebKit differences change layout | Bundle a pinned font, wait for it, capture native goldens per supported OS; disclose platform gaps. |
-| Feature growth undermines a small viewer | Keep editing, export, outlines, and cloud features behind the core open/render/watch/repair milestone. |
+| Feature growth undermines a small viewer | Keep additions behind the core open/render/watch/repair milestone; scene navigation, Neovim following, and PDF export were explicitly added after that milestone. |
 
 Revisit only after evidence: font metrics/margins from visual fixtures, exact parser/work budgets, debounce values from editor tests, and minimum supported Go release from the actual build. These are implementation refinements, not unanswered product requirements.
 

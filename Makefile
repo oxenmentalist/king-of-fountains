@@ -16,7 +16,7 @@ build:
 test:
 	go test ./...
 race:
-	go test -race ./internal/app ./internal/watch ./internal/fountain ./internal/render
+	go test -race ./internal/app ./internal/watch ./internal/fountain ./internal/render ./internal/follow
 fuzz:
 	go test ./internal/fountain -run='^$$' -fuzz=FuzzParse -fuzztime=10s
 check:

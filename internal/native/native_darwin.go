@@ -4,7 +4,7 @@ package native
 
 /*
 #cgo CFLAGS: -mmacosx-version-min=13.0 -x objective-c -fobjc-arc
-#cgo LDFLAGS: -mmacosx-version-min=13.0 -framework AppKit -framework WebKit -framework UniformTypeIdentifiers
+#cgo LDFLAGS: -mmacosx-version-min=13.0 -framework AppKit -framework WebKit -framework UniformTypeIdentifiers -framework PDFKit
 #include <stdlib.h>
 #include "native.h"
 */
@@ -38,8 +38,9 @@ func Run(html, script string) {
 func Show(id uint64, path string) {
 	withString(path, func(p *C.char) { C.kof_show(C.uint64_t(id), p) })
 }
-func Focus(id uint64)           { C.kof_focus(C.uint64_t(id)) }
-func Begin(id, revision uint64) { C.kof_begin(C.uint64_t(id), C.uint64_t(revision)) }
+func Focus(id uint64)               { C.kof_focus(C.uint64_t(id)) }
+func Begin(id, revision uint64)     { C.kof_begin(C.uint64_t(id), C.uint64_t(revision)) }
+func Unchanged(id, revision uint64) { C.kof_unchanged(C.uint64_t(id), C.uint64_t(revision)) }
 func Update(id, revision uint64, payload string) {
 	withString(payload, func(p *C.char) { C.kof_update(C.uint64_t(id), C.uint64_t(revision), p) })
 }
@@ -56,6 +57,20 @@ func Action(id uint64, action string) {
 func Snapshot(id, token uint64, path string) {
 	withString(path, func(p *C.char) { C.kof_snapshot(C.uint64_t(id), C.uint64_t(token), p) })
 }
+
+// ExportPDF exports the current completed layout without changing the visible reader.
+// Completion is reported as a "pdf" event with the destination path or an error.
+func ExportPDF(id, token uint64, path string) {
+	withString(path, func(p *C.char) { C.kof_export_pdf(C.uint64_t(id), C.uint64_t(token), p) })
+}
+
+// InspectPDF reports page sizes and extracted text for the native diagnostic runner.
+func InspectPDF(token uint64, path string) {
+	withString(path, func(p *C.char) { C.kof_inspect_pdf(C.uint64_t(token), p) })
+}
+
+// Follow updates the cursor location without activating or raising the reader.
+func Follow(id uint64, line int)          { C.kof_follow(C.uint64_t(id), C.int(line)) }
 func Resize(id uint64, width, height int) { C.kof_resize(C.uint64_t(id), C.int(width), C.int(height)) }
 func Stop()                               { C.kof_stop() }
 func Close(id uint64)                     { Action(id, "close") }

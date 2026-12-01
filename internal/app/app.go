@@ -101,6 +101,38 @@ func (c *Controller) Open(path string) uint64 {
 	c.mu.Unlock()
 	return s.id
 }
+
+// Follow routes an editor's saved-source cursor to an existing document without
+// focusing or opening a window. Resolve aliases again so retargeted symlinks and
+// atomic saves cannot keep matching an obsolete file identity.
+func (c *Controller) Follow(path string, line int) bool {
+	if line < 1 || line > fountain.MaxLines {
+		return false
+	}
+	path, identity, err := Normalize(path)
+	if err != nil {
+		return false
+	}
+	info, err := os.Stat(path)
+	if err != nil || !info.Mode().IsRegular() {
+		return false
+	}
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	ui, supported := c.ui.(interface{ Follow(uint64, int) })
+	if c.closed || !supported {
+		return false
+	}
+	for _, s := range c.sessions {
+		_, currentIdentity, _ := Normalize(s.path)
+		currentInfo, _ := os.Stat(s.path)
+		if !s.closed && (s.path == path || currentIdentity == identity || (currentInfo != nil && os.SameFile(info, currentInfo))) {
+			ui.Follow(s.id, line)
+			return true
+		}
+	}
+	return false
+}
 func (c *Controller) subscribeLocked(s *session) {
 	if c.watcher == nil {
 		return
@@ -220,6 +252,10 @@ func (c *Controller) run(s *session) {
 		if same {
 			c.mu.Lock()
 			if !s.closed && s.revision == revision {
+				if ui, ok := c.ui.(interface{ Unchanged(uint64, uint64) }); ok {
+					ui.Unchanged(s.id, revision)
+				}
+				s.rendered = revision
 				c.ui.Status(s.id, revision, c.statusLocked(s))
 			}
 			c.mu.Unlock()
