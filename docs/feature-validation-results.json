@@ -1,0 +1,399 @@
+{
+  "date": "2026-12-01",
+  "feature_commit": "9ec9d4d",
+  "platform": "darwin/arm64",
+  "go": "go1.26.5",
+  "neovim": "0.12.4",
+  "checks": {
+    "make test": "passed",
+    "make race": "passed (including private follow bridge)",
+    "headless Neovim integration": "passed",
+    "make package": "passed"
+  },
+  "limitations": [
+    "Intel and macOS 13 were not tested.",
+    "Human VoiceOver, native save-panel interaction, and a real interactive Neovim session were not manually certified.",
+    "The Neovim integration follows saved buffers; unsaved buffers pause cursor updates.",
+    "Some system font fallback glyphs extract from PDF as Unicode compatibility characters; exact matching may require normalization."
+  ],
+  "native": {
+    "passed": true,
+    "assertions": 64,
+    "tests": [
+      {
+        "name": "initial fonts loaded",
+        "passed": true
+      },
+      {
+        "name": "initial pages have no overflow",
+        "passed": true
+      },
+      {
+        "name": "initial produced pages",
+        "passed": true
+      },
+      {
+        "name": "script source stays inert",
+        "passed": true
+      },
+      {
+        "name": "native screenshot saved",
+        "passed": true
+      },
+      {
+        "name": "native screenshot saved",
+        "passed": true
+      },
+      {
+        "name": "native screenshot saved",
+        "passed": true
+      },
+      {
+        "name": "native screenshot saved",
+        "passed": true
+      },
+      {
+        "name": "native screenshot saved",
+        "passed": true
+      },
+      {
+        "name": "author-only material excluded",
+        "passed": true
+      },
+      {
+        "name": "find crosses emphasis boundaries",
+        "passed": true
+      },
+      {
+        "name": "select all excludes source-only material and chrome",
+        "passed": true
+      },
+      {
+        "name": "zoom preserves pagination and text",
+        "passed": true
+      },
+      {
+        "name": "narrow windows preserve physical pagination",
+        "passed": true
+      },
+      {
+        "name": "dark theme preserves page geometry",
+        "passed": true
+      },
+      {
+        "name": "light theme preserves page geometry",
+        "passed": true
+      },
+      {
+        "name": "system theme preserves page geometry",
+        "passed": true
+      },
+      {
+        "name": "recoverable syntax exposes issues",
+        "passed": true
+      },
+      {
+        "name": "source inspector exposes repair",
+        "passed": true
+      },
+      {
+        "name": "repair clears current diagnostics",
+        "passed": true
+      },
+      {
+        "name": "long dual dialogue fonts loaded",
+        "passed": true
+      },
+      {
+        "name": "long dual dialogue pages have no overflow",
+        "passed": true
+      },
+      {
+        "name": "long dual dialogue produced pages",
+        "passed": true
+      },
+      {
+        "name": "long dual dialogue spans pages",
+        "passed": true
+      },
+      {
+        "name": "both dual dialogue columns survive every page split",
+        "passed": true
+      },
+      {
+        "name": "long metadata fonts loaded",
+        "passed": true
+      },
+      {
+        "name": "long metadata pages have no overflow",
+        "passed": true
+      },
+      {
+        "name": "long metadata produced pages",
+        "passed": true
+      },
+      {
+        "name": "reload preserves source selection and reading anchor",
+        "passed": true
+      },
+      {
+        "name": "empty screenplay is valid",
+        "passed": true
+      },
+      {
+        "name": "older result cannot replace latest revision",
+        "passed": true
+      },
+      {
+        "name": "outline contains sections and scenes",
+        "passed": true
+      },
+      {
+        "name": "collapsing a section hides its entire nested outline",
+        "passed": true
+      },
+      {
+        "name": "reload preserves outline keyboard focus",
+        "passed": true
+      },
+      {
+        "name": "reload preserves collapsed sections across source shifts",
+        "passed": true
+      },
+      {
+        "name": "scene selection navigates to the paginated heading",
+        "passed": true
+      },
+      {
+        "name": "Neovim cursor reveals its active scene and section ancestors",
+        "passed": true
+      },
+      {
+        "name": "cursor movement within a scene keeps reading position",
+        "passed": true
+      },
+      {
+        "name": "paused follow preserves reading position",
+        "passed": true
+      },
+      {
+        "name": "resuming follow jumps to the latest cursor scene",
+        "passed": true
+      },
+      {
+        "name": "pending source revision blocks export",
+        "passed": true
+      },
+      {
+        "name": "unchanged reload settles revision for export",
+        "passed": true
+      },
+      {
+        "name": "outline supports arrow-key navigation",
+        "passed": true
+      },
+      {
+        "name": "native screenshot saved",
+        "passed": true
+      },
+      {
+        "name": "native screenshot saved",
+        "passed": true
+      },
+      {
+        "name": "native screenshot saved",
+        "passed": true
+      },
+      {
+        "name": "narrow outline closes after choosing a scene",
+        "passed": true
+      },
+      {
+        "name": "native screenshot saved",
+        "passed": true
+      },
+      {
+        "name": "removed outline entry restores focus to a visible neighbor",
+        "passed": true
+      },
+      {
+        "name": "empty outline keeps keyboard focus on its close control",
+        "passed": true
+      },
+      {
+        "name": "outline handles a draft without scenes",
+        "passed": true
+      },
+      {
+        "name": "PDF export completes",
+        "passed": true
+      },
+      {
+        "name": "PDF preserves title and screenplay page count",
+        "passed": true
+      },
+      {
+        "name": "every PDF page is US Letter",
+        "passed": true
+      },
+      {
+        "name": "PDF text remains extractable with Unicode normalization",
+        "passed": true
+      },
+      {
+        "name": "PDF preserves first and final page order",
+        "passed": true
+      },
+      {
+        "name": "PDF retains both long dialogue columns completely",
+        "passed": true
+      },
+      {
+        "name": "PDF excludes source-only material and UI",
+        "passed": true
+      },
+      {
+        "name": "PDF export preserves reader theme, zoom, and pagination",
+        "passed": true
+      },
+      {
+        "name": "PDF export cannot replace the screenplay source",
+        "passed": true
+      },
+      {
+        "name": "PDF save failures are reported",
+        "passed": true
+      },
+      {
+        "name": "PDF export waits for a complete current revision",
+        "passed": true
+      },
+      {
+        "name": "PDF remains available after unchanged reload",
+        "passed": true
+      },
+      {
+        "name": "closed native document is released",
+        "passed": true
+      }
+    ]
+  },
+  "live_watch": {
+    "passed": true,
+    "assertions": 28,
+    "tests": [
+      {
+        "name": "250 KiB screenplay fonts loaded",
+        "passed": true
+      },
+      {
+        "name": "250 KiB screenplay pages have no overflow",
+        "passed": true
+      },
+      {
+        "name": "250 KiB screenplay produced pages",
+        "passed": true
+      },
+      {
+        "name": "opening does not modify screenplay bytes",
+        "passed": true
+      },
+      {
+        "name": "normalized path focuses existing window",
+        "passed": true
+      },
+      {
+        "name": "symlink alias focuses existing window",
+        "passed": true
+      },
+      {
+        "name": "save 00 reaches native view",
+        "passed": true
+      },
+      {
+        "name": "save 01 reaches native view",
+        "passed": true
+      },
+      {
+        "name": "save 02 reaches native view",
+        "passed": true
+      },
+      {
+        "name": "save 03 reaches native view",
+        "passed": true
+      },
+      {
+        "name": "save 04 reaches native view",
+        "passed": true
+      },
+      {
+        "name": "save 05 reaches native view",
+        "passed": true
+      },
+      {
+        "name": "save 06 reaches native view",
+        "passed": true
+      },
+      {
+        "name": "save 07 reaches native view",
+        "passed": true
+      },
+      {
+        "name": "save 08 reaches native view",
+        "passed": true
+      },
+      {
+        "name": "save 09 reaches native view",
+        "passed": true
+      },
+      {
+        "name": "save 10 reaches native view",
+        "passed": true
+      },
+      {
+        "name": "save 11 reaches native view",
+        "passed": true
+      },
+      {
+        "name": "deletion retains last successful view",
+        "passed": true
+      },
+      {
+        "name": "recreation resumes live updates",
+        "passed": true
+      },
+      {
+        "name": "stable empty save becomes an empty screenplay",
+        "passed": true
+      },
+      {
+        "name": "live malformed source has current diagnostics",
+        "passed": true
+      },
+      {
+        "name": "external repair clears native diagnostics",
+        "passed": true
+      },
+      {
+        "name": "saved document accepts cursor locations through aliases",
+        "passed": true
+      },
+      {
+        "name": "controller cursor update reaches native scene navigation",
+        "passed": true
+      },
+      {
+        "name": "cursor following survives a source revision",
+        "passed": true
+      },
+      {
+        "name": "retargeted symlink loads new target",
+        "passed": true
+      },
+      {
+        "name": "native watch sessions close cleanly",
+        "passed": true
+      }
+    ]
+  }
+}

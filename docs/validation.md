@@ -1,4 +1,34 @@
-# Validation — November 30, 2026
+# Validation
+
+## Navigation, Neovim, and PDF update — December 1, 2026
+
+Scene navigation, saved-buffer Neovim following, and PDF export are implemented.
+[Feature validation results](feature-validation-results.json) retain the assertion
+names and outcomes separately from the original release evidence below.
+
+- `make test` and `make race` passed, including the local follow bridge's request validation, private socket lifecycle, alias matching, and unchanged-source revision handling.
+- Headless Neovim 0.12.4 tests passed for debounce, exact arguments, unsaved-buffer gating, pause/resume, and unavailable executables.
+- The actual AppKit/WKWebView suite passed 64 assertions with captures: collapsible outline and page navigation, keyboard focus across reload/deletion, cursor following and pause/resume, current-revision export, Letter page dimensions, complete long dual dialogue, source protection, save errors, and view preservation.
+- The native live-watch suite passed 28 assertions, including cursor updates routed through a file alias and following after an insertion changes scene positions. All twelve direct/atomic-save checks passed.
+- Final Light/Dark and narrow-window captures were inspected. A separate review accepted the existing visual design and identified an outline focus regression, fixed with native regression coverage.
+- PDF pages 1, 2, 3, and 8 were rendered and inspected: title, scene numbers, Unicode/emphasis, both dialogue columns, and final content. Output is black on white with no inspector, issue, or find decorations.
+- `make package` passed: app/launcher build, icon export, plist validation, ad-hoc signing verification, and ZIP creation. The release now includes the Neovim Lua module and setup guide.
+
+The Neovim integration intentionally follows saved source; it pauses while the
+buffer is modified. The integration was tested headlessly with job argument
+capture, alongside separate socket round trips and controller-to-native follow
+checks; a human terminal-to-app editing session was not manually certified.
+Some system font fallback glyphs in PDF text use Unicode compatibility forms
+(for example, `日` may extract as `⽇`). Glyph appearance is preserved; raw Unicode
+identity and exact search behavior can vary between PDF readers. The PDF check
+retains raw text and verifies normalized text separately.
+
+The native save dialog, manual VoiceOver use, Intel, and macOS 13 remain unverified.
+Native checks and packaging required normal macOS host access: sandboxed AppKit
+could not connect to window services, and sandboxed iconutil rejected the icon set.
+Those checks passed after rerunning with host access.
+
+## Original release evidence — November 30, 2026
 
 The local native app is implemented and packaged. The automated functional gates below passed. This is a personal-use prototype, with latency and manual/platform checks still outstanding; it is not a claim that every release gate in plan.md has been completed.
 
@@ -65,7 +95,7 @@ A final attempt to inspect the installed bundle with the computer-use connector 
 - Clean-user installation and Intel/macOS 13 compatibility remain unverified. The installer smoke used a project-local prefix in the current user session.
 - An official sample PDF side-by-side comparison was not performed. Original fixtures cover the official syntax families; page-count parity with other software is deliberately not promised.
 - Network/provider-backed filesystems, sleep/wake under actual suspended hardware, physical watch overflow, permission revocation from another user, and WebKit-process crash recovery were not all induced manually. Recovery paths and selected synthetic fault cases are tested.
-- Not Developer ID signed or notarized. No PDF export, professional continuation marks, integrated editor, or cloud features are included.
+- Not Developer ID signed or notarized. Professional continuation marks, an integrated editor, and cloud features are not included. PDF export was added in the December 1 update above.
 
 ## Reproduce
 
