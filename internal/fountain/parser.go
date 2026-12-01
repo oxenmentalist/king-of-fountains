@@ -380,7 +380,9 @@ func (p *parser) speech(at int) (Block, int, bool) {
 			kind := "parenthetical"
 			if !close {
 				kind = "dialogue"
-				p.issue("unfinished-parenthetical", "warning", "This dialogue line begins a parenthetical without a closing parenthesis.", "Add ) to finish the parenthetical, or remove the opening parenthesis.", q.offsets[0], p.lines[end].end)
+				if !strings.ContainsRune(t, ')') {
+					p.issue("unfinished-parenthetical", "warning", "This dialogue line begins a parenthetical without a closing parenthesis.", "Add ) to finish the parenthetical, or remove the opening parenthesis.", q.offsets[0], p.lines[end].end)
+				}
 			}
 			children = append(children, p.block(kind, p.lines[end].start, p.lines[end].end, q))
 			end++

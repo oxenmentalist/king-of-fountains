@@ -458,3 +458,13 @@ func TestDiagnosticDisplayOffsets(t *testing.T) {
 		t.Fatalf("long block offset %d %v", offset, ok)
 	}
 }
+
+func TestClosedParenthesisFollowedByDialogueIsNotWarning(t *testing.T) {
+	d := parse(t, "MARA\n(As you said) this is the plan.")
+	if len(d.Issues) != 0 {
+		t.Fatalf("closed prose parenthesis diagnosed: %#v", d.Issues)
+	}
+	if got := d.Blocks[0].Children[1]; got.Kind != "dialogue" || got.Text != "(As you said) this is the plan." {
+		t.Fatal(got)
+	}
+}
